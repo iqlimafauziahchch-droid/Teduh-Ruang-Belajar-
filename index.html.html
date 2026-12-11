@@ -4,6 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <title>Teduh — ruang belajar</title>
+<link rel="icon" type="image/png" href="favicon.png"/>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
 <style>
 :root{--bg:#f5ede1;--panel:#fbf6ee;--side:#3e2c20;--sidetx:#e9d8c3;--ink:#3b2a1e;--muted:#8a7360;--line:#e3d4c0;--accent:#a0673a;--accent2:#c89b6d;--soft:#efe2d0;--danger:#b4534a;--trunk:#7a5233;--soil:#d9c3a5;--l1:#7d8f55;--l2:#97a465;--l3:#6b7f4a;
@@ -103,12 +104,12 @@ input:focus,select:focus{outline:none;border-color:var(--accent)}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.tile{min-height:76px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;background:var(--panel);border:2px solid var(--line);border-radius:14px;cursor:pointer;user-select:none;font-size:14px}.tile.sel{border-color:var(--accent);background:var(--soft)}.tile.bad{border-color:var(--danger);animation:shk .3s}@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .fbk{padding:10px 14px;border-radius:10px;margin:10px 0;background:var(--soft)}.fbk.ok{border-left:4px solid var(--l1)}.fbk.no{border-left:4px solid var(--danger)}.qb{margin:14px 0;padding-bottom:12px;border-bottom:1px solid var(--line)}.qb label{display:block;padding:4px 0;cursor:pointer}
 </style></head><body>
-<div id="auth"><div class="card"><div class="brand" style="font-size:28px;margin-bottom:6px">🌳 Teduh</div><p class="sub" data-i="authSub">Masuk untuk membuka ruang belajarmu.</p>
+<div id="auth"><div class="card"><div style="text-align:center;margin-bottom:10px"><img src="logo.png" alt="Teduh" style="width:180px;max-width:70%;background:#fbf6ee;border-radius:16px;padding:10px"></div><p class="sub" data-i="authSub">Masuk untuk membuka ruang belajarmu.</p>
 <div class="row"><input id="lu" data-ip="user" placeholder="Nama pengguna" style="flex:1 1 100%"/><input id="lp" type="password" data-ip="pass" placeholder="Kata sandi" style="flex:1 1 100%"/><button class="btn" id="bin" data-i="login">Masuk</button><button class="btn ghost" id="bre" data-i="register">Daftar akun baru</button></div><p style="margin-top:10px"><a class="wl" id="forgot" data-i="forgot">Lupa password?</a></p><div class="err" id="lerr"></div><div id="rst" style="display:none;margin-top:6px;border-top:1px solid var(--line);padding-top:12px"><b data-i="rstT">Reset password</b><p class="sub" style="font-size:12px;margin:4px 0 8px" data-i="rstD"></p><div class="row"><input id="ru" data-ip="user" style="flex:1 1 100%"/><input id="rp" type="password" data-ip="newPass" style="flex:1 1 100%"/><input id="rp2" type="password" data-ip="newPass2" style="flex:1 1 100%"/><button class="btn" id="rGo" data-i="rstGo">Simpan password baru</button><button class="btn ghost" id="rCa" data-i="cancel">Batal</button></div></div></div></div>
 <div id="away"><div class="card"><h3>Kamu keluar dari Teduh</h3><p class="sub">Deep Focus aktif. Aplikasi apa yang tadi kamu buka?</p><div class="row" id="awayBtns"></div></div></div>
 <div id="app" style="display:contents">
 <aside>
-  <div class="brand">🌳 Teduh</div><button class="nav" id="profBtn" style="margin-bottom:6px"></button>
+  <div class="brand" style="display:flex;align-items:center;gap:10px"><img src="logo-icon.png" alt="" style="width:38px;height:38px;background:#fbf6ee;border-radius:10px;padding:3px"> Teduh</div><button class="nav" id="profBtn" style="margin-bottom:6px"></button>
   <button class="nav on" data-v="focus" data-i="n_focus">🌱 Fokus</button><button class="nav" data-v="db" data-i="n_db">🗂️ Tugas & Database</button><button class="nav" data-v="forest" data-i="n_forest">🌲 Hutan</button><button class="nav" data-v="coll" data-i="n_coll">🍃 Koleksi Spesies</button><button class="nav" data-v="stats" data-i="n_stats">📊 Statistik</button><div class="sec" data-i="secL">Belajar</div><button class="nav" data-v="path" data-i="n_path">🧭 Jalur Belajar</button><button class="nav" data-v="fc" data-i="n_fc">🃏 Flashcards</button><button class="nav" data-v="game" data-i="n_game">🔥 Streak & Liga</button>
   <div class="sec">Jaringan catatan</div><button class="nav" data-v="find">🔎 Cari & Tag</button><button class="nav" data-v="graph">🕸️ Graph View</button><button class="nav" data-v="canvas">🧩 Canvas</button><button class="nav" id="dailyBtn">📅 Catatan Harian</button>
   <div class="sec">Halaman <button id="addPage" title="Halaman baru">＋</button></div>
@@ -1231,6 +1232,153 @@ if(f&&f.parentElement){
     await installDemo(true);$('#lu').value='iqlima';$('#lp').value='iqlima';auth(0)};
 }
 }catch(e){console.warn('Teduh akun demo:',e)}
+})();
+</script>
+<!-- ===== TEDUH v7 PATCH: tempel SEBELUM </body>, setelah patch v6 dan akun demo ===== -->
+<script>
+(function(){
+const T=(n,f)=>{try{f()}catch(e){console.warn('Teduh v7 ['+n+']:',e)}};
+const pad=n=>String(n).padStart(2,'0');
+let skipC=0;
+
+/* 1. FOKUS: jeda, lanjutkan, akhiri sesi + ringkasan */
+T('focus',()=>{
+  $('#runUI').insertAdjacentHTML('afterbegin','<div class="row" id="ctlRow" style="justify-content:center;margin-bottom:10px"><button class="btn ghost" id="pzBtn">⏸ Jeda</button><button class="btn ghost" id="endBtn">⏹ Akhiri sesi</button></div>');
+  let lp=Date.now(),k=0;
+  setInterval(()=>{const n=Date.now(),r=S&&S.run;
+    if(r&&r.pausedAt){r.start+=n-(r.ls||lp);r.ls=n;if(++k%20===0)save()}else if(r&&r.ls)delete r.ls;
+    lp=n;const b=$('#pzBtn');if(b&&r)b.textContent=r.pausedAt?'▶ Lanjutkan':'⏸ Jeda'},250);
+  $('#pzBtn').onclick=()=>{const r=S.run;if(!r)return;
+    if(r.pausedAt){delete r.pausedAt;delete r.ls;toast('▶ Sesi dilanjutkan')}else{r.pausedAt=r.ls=Date.now();toast('⏸ Sesi dijeda')}save()};
+  $('#endBtn').onclick=()=>{const r=S.run;if(!r)return;const min=Math.floor((Date.now()-r.start)/6e4);
+    if(min<5){if(confirm('Baru '+min+' menit, di bawah 5 menit pohon tidak tumbuh. Batalkan sesi ini tanpa pohon layu?')){S.run=null;save();renderFocus();toast('Sesi dibatalkan tanpa hukuman')}return}
+    if(confirm('Akhiri sesi sekarang? '+min+' menit fokus akan dicatat dan pohonmu tumbuh.')){r.mode='sw';delete r.pausedAt;finish()}};
+  const _fin=finish;
+  finish=function(){const r=S.run;if(!r)return _fin();
+    const el=r.mode==='timer'?r.total:Date.now()-r.start,min=Math.round(el/6e4),c0=S.coins,x0=S.xp;_fin();showSum(r,min,S.coins-c0,S.xp-x0)};
+  function showSum(r,min,dc,dx){let o=$('#sumOv');
+    if(!o){o=document.createElement('div');o.id='sumOv';o.style.cssText='position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:46;padding:12px';document.body.appendChild(o);o.onclick=e=>{if(e.target===o||e.target.dataset.cl)o.style.display='none'}}
+    const sp=(SP.find(s=>s.id===r.sp)||SP[0]).n;
+    o.innerHTML=`<div class="card" style="width:min(380px,100%);text-align:center;margin:0">${tree(1,r.sp)}<h2>Sesi selesai! 🎉</h2><div class="stats" style="margin-top:12px"><div class="stat"><b>${min}</b><span>menit fokus</span></div><div class="stat"><b>+${dc}</b><span>koin daun</span></div><div class="stat"><b>+${dx}</b><span>XP</span></div></div><p class="sub" style="margin-bottom:12px">${esc(r.label||'Fokus belajar')}${r.tag?' · '+esc(r.tag):''} · ${esc(sp)} baru tumbuh di hutanmu</p><button class="btn" data-cl="1">Tutup</button></div>`;o.style.display='flex'}
+  /* gangguan tak disengaja saat Deep Focus: jeda tanpa hukuman */
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden||!S||!S.run||!S.deep)return;
+    if(S.run.pausedAt){$('#away').style.display='none';return}
+    const bx=$('#awayBtns');if(bx&&!bx.querySelector('[data-pz]'))bx.insertAdjacentHTML('beforeend','<button class="btn" data-pz="1">⏸ Gangguan tak disengaja (jeda sesi)</button>')});
+  $('#away').addEventListener('click',e=>{if(e.target.dataset.pz){$('#away').style.display='none';if(S.run&&!S.run.pausedAt){S.run.pausedAt=S.run.ls=Date.now();save();toast('⏸ Sesi dijeda tanpa hukuman')}}});
+});
+
+/* 2. TUGAS: tampilan awal Board, konfirmasi hapus, pengingat sebelum tenggat */
+T('tasks',()=>{
+  const _r=renderDB;
+  renderDB=function(){if(S&&!S.v7){S.v7=1;if(S.view==='table')S.view='board';save()}_r();const s=$('#remSel');if(s)s.value=String(S.set.remind||0)};
+  $('#dbBox').addEventListener('click',e=>{if(e.target.closest('[data-del]')&&!confirm('Hapus tugas ini?')){e.stopPropagation();e.preventDefault()}},true);
+  $('#notifBtn').parentElement.insertAdjacentHTML('beforeend','<label style="font-size:13px;margin-left:10px">Ingatkan <select id="remSel"><option value="0">saat tenggat</option><option value="1">1 hari sebelum</option><option value="2">2 hari sebelum</option><option value="3">3 hari sebelum</option></select></label>');
+  $('#remSel').onchange=e=>{S.set.remind=+e.target.value;save()};
+  setInterval(()=>{if(!S)return;const k=S.set.remind|0;if(!k)return;let ch=0,n=Date.now();
+    S.rows.forEach(r=>{if(r.status==='Done'||!r.due||r.pre)return;const due=+new Date(r.due+'T08:00');
+      if(n>=due-k*864e5&&n<due){r.pre=1;ch=1;toast('⏰ H-'+k+': '+r.title);try{if('Notification' in window&&Notification.permission==='granted')new Notification('Pengingat Teduh',{body:'H-'+k+': '+r.title})}catch(e){}}});
+    if(ch)save()},20000);
+});
+
+/* 3. KOLEKSI: kebutuhan koin + riwayat koin */
+T('coins',()=>{
+  const _rc=renderColl;
+  renderColl=function(){_rc();
+    $$('#collBox [data-buy]').forEach(b=>{const s=SP.find(x=>x.id===b.dataset.buy),need=Math.max(0,s.c-S.coins);
+      b.insertAdjacentHTML('afterend',`<small style="display:block;color:var(--muted);margin-top:4px">${need?`Kurang ${need} koin (≈ ${Math.ceil(need/25)} sesi 25 mnt)`:'Koin cukup, bisa dibuka'}</small>`)});
+    let L=$('#coinLog');if(!L){L=document.createElement('div');L.id='coinLog';L.className='card';L.style.marginTop='16px';$('#collBox').after(L)}
+    const h=(S.clog||[]).slice(-12).reverse();
+    L.innerHTML='<h3 style="margin-bottom:8px">Riwayat koin</h3>'+(h.length?h.map(x=>`<div class="lr"><span>${esc(x.w)}</span><small>${new Date(x.t).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</small><b style="color:${x.d>0?'var(--l1)':'var(--danger)'}">${x.d>0?'+':''}${x.d}</b></div>`).join(''):'<div class="empty">Belum ada riwayat. Mulai fokus untuk mengumpulkan koin.</div>')+'<p class="sub" style="font-size:12px;margin:8px 0 0">1 menit fokus = 1 koin, tugas selesai = +3 koin, pencapaian = +10 koin.</p>'};
+  let last=null;
+  setInterval(()=>{if(!S){last=null;return}
+    const cur={u:U,c:S.coins,f:S.forest.length,o:S.owned.length,dn:S.rows.filter(r=>r.status==='Done').length,fz:S.frz};
+    if(!last||last.u!==U){last=cur;skipC=0;return}
+    const d=S.coins-last.c-skipC;skipC=0;
+    if(d){let w='Perubahan koin';
+      if(cur.f>last.f&&d>0)w='Sesi fokus selesai';else if(cur.o>last.o)w='Membuka spesies baru';else if(cur.fz>last.fz)w='Membeli Streak Freeze';else if(cur.dn>last.dn&&d>0)w='Tugas selesai';
+      (S.clog=S.clog||[]).push({t:Date.now(),d,w});if(S.clog.length>80)S.clog.shift();save()}
+    last=cur},700);
+});
+
+/* 4. STATISTIK: target vs realisasi, hari dan jam produktif, riwayat sesi */
+T('stats',()=>{
+  const _rs=renderStats;
+  renderStats=function(){_rs();
+    const ok=S.forest.filter(f=>!f.dead),g=S.prof.goal||60,sameDay=(t,d)=>new Date(t).toDateString()===d;
+    const wk=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-i*864e5).toDateString();return ok.filter(f=>sameDay(f.t,d)).reduce((a,f)=>a+f.min,0)});
+    const today=wk[0],avg=Math.round(wk.reduce((a,b)=>a+b,0)/7),hit=wk.filter(m=>m>=g).length;
+    const WD=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],byD=Array(7).fill(0),byH=Array(24).fill(0);
+    ok.forEach(f=>{const d=new Date(f.t);byD[d.getDay()]+=f.min;byH[d.getHours()]+=f.min});
+    const bd=byD.indexOf(Math.max(...byD)),bh=byH.indexOf(Math.max(...byH)),has=ok.length>0;
+    const hist=[...S.forest].slice(-15).reverse();
+    $('#statBox').insertAdjacentHTML('beforeend',`<div class="card"><h3 style="margin-bottom:10px">Target vs realisasi</h3>
+      <div class="row" style="justify-content:space-between;font-size:13px"><span>Hari ini</span><span>${today} / ${g} menit</span></div><div class="bar" style="max-width:none;margin:4px 0 10px"><i style="width:${Math.min(100,today/g*100)}%"></i></div>
+      <div class="row" style="justify-content:space-between;font-size:13px"><span>Rata-rata 7 hari</span><span>${avg} / ${g} menit</span></div><div class="bar" style="max-width:none;margin:4px 0 10px"><i style="width:${Math.min(100,avg/g*100)}%"></i></div>
+      <p class="sub" style="margin:0;font-size:13px">Target tercapai ${hit} dari 7 hari terakhir. Ubah target di Profil.</p></div>
+      <div class="card"><h3 style="margin-bottom:10px">Waktu paling produktif</h3>${has?`<div class="stats" style="margin:0"><div class="stat"><b>${WD[bd]}</b><span>hari paling produktif (${byD[bd]} mnt)</span></div><div class="stat"><b>${pad(bh)}.00–${pad((bh+1)%24)}.00</b><span>jam paling produktif (${byH[bh]} mnt)</span></div></div>`:'<div class="empty">Belum ada data.</div>'}</div>
+      <div class="card"><h3 style="margin-bottom:10px">Riwayat sesi fokus</h3>${hist.length?`<div class="tw"><table><tr><th>Tanggal<th>Durasi<th>Tag<th>Keterangan<th>Status</tr>${hist.map(f=>`<tr><td>${new Date(f.t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}<td>${f.dead?'–':f.min+' mnt'}<td>${esc(f.tag||'–')}<td>${esc(f.label||'–')}<td>${f.dead?'🥀 layu':'🌳 selesai'}`).join('')}</table></div>`:'<div class="empty">Belum ada sesi.</div>'}</div>`)};
+});
+
+/* 5. JALUR BELAJAR: progress bar tiap unit */
+T('path',()=>{
+  const _rp=renderPath;
+  renderPath=function(){_rp();const c=dn().length;
+    $$('#pathBox .pn[data-u]').forEach(b=>{const i=+b.dataset.u,p=S.pj[i]!=null?100:Math.min(100,c/UN[i][3]*100);
+      b.querySelector('span').insertAdjacentHTML('beforeend',`<div class="bar" style="max-width:none;height:5px;margin:5px 0 0"><i style="width:${p}%"></i></div>`)})};
+});
+
+/* 6. STREAK & LIGA: penjelasan XP + pencapaian berhadiah koin */
+T('game',()=>{
+  const ACH=[['🌱','Pohon pertama',()=>S.forest.some(f=>!f.dead)],['🌳','10 pohon tumbuh',()=>S.forest.filter(f=>!f.dead).length>=10],['⏱️','100 menit fokus',()=>S.forest.reduce((a,f)=>a+f.min,0)>=100],
+    ['🌙','60 menit fokus dalam sehari',()=>{const m={};S.forest.forEach(f=>{if(!f.dead){const d=new Date(f.t).toDateString();m[d]=(m[d]||0)+f.min}});return Object.values(m).some(v=>v>=60)}],
+    ['🔥','Streak 7 hari',()=>S.stk>=7||(S.bst||0)>=7],['✅','10 tugas selesai',()=>S.rows.filter(r=>r.status==='Done').length>=10],['🍃','Kolektor 5 spesies',()=>S.owned.length>=5],
+    ['🃏','Dek pertama',()=>(S.decks||[]).length>0],['🎓','Lulus unit pertama',()=>S.pj[0]!=null],['🏅','Naik liga',()=>S.lg>=1]];
+  setInterval(()=>{if(!S)return;
+    if(!S.ach){S.ach={};ACH.forEach((a,i)=>{if(a[2]())S.ach[i]=1});save();return}
+    ACH.forEach((a,i)=>{if(!S.ach[i]&&a[2]()){S.ach[i]=1;S.coins+=10;skipC+=10;(S.clog=S.clog||[]).push({t:Date.now(),d:10,w:'Pencapaian: '+a[1]});toast('🏅 Pencapaian: '+a[1]+' (+10 koin)');save()}})},2000);
+  const _rg=renderGame;
+  renderGame=function(){_rg();const A=S.ach||{};
+    $('#gameBox').insertAdjacentHTML('beforeend',`<div class="card"><h3 style="margin-bottom:8px">Cara mendapat XP</h3>
+      <div class="lr"><span>Sesi fokus selesai</span><b>1 XP per menit</b></div><div class="lr"><span>Tugas diselesaikan</span><b>+5 XP</b></div><div class="lr"><span>Lulus unit Jalur Belajar</span><b>+15 XP (unit ke-3 tiap level +35)</b></div>
+      <div class="lr"><span>Kartu dikuasai di mode Learn</span><b>+1 XP</b></div><div class="lr"><span>Tes Flashcards</span><b>skor ÷ 2</b></div><div class="lr"><span>Match selesai</span><b>+5 XP</b></div>
+      <p class="sub" style="font-size:12px;margin:8px 0 0">XP mingguan menentukan peringkat liga. Sepuluh teratas naik liga.</p></div>
+      <div class="card"><h3 style="margin-bottom:8px">Pencapaian</h3><div class="row">${ACH.map((a,i)=>`<span class="chip ${A[i]?'on':''}" style="opacity:${A[i]?1:.5}">${a[0]} ${a[1]}</span>`).join('')}</div><p class="sub" style="font-size:12px;margin:8px 0 0">Setiap pencapaian baru memberi +10 koin daun.</p></div>`)};
+});
+
+/* 7. CATATAN: indikator simpan otomatis */
+T('autosave',()=>{
+  $('#nTitle').insertAdjacentHTML('afterend','<small id="svI" style="color:var(--muted);white-space:nowrap"></small>');
+  ['#bl','#nTitle','#nEmo','#mdBox'].forEach(s=>{const e=$(s);if(e)e.addEventListener('input',()=>{const d=new Date();$('#svI').textContent='✓ Tersimpan '+pad(d.getHours())+'.'+pad(d.getMinutes())})});
+});
+
+/* 8. PENGATURAN: pilihan suara alarm */
+T('sound',()=>{
+  const W={klasik:'square',lembut:'sine',digital:'sawtooth',bel:'triangle'};
+  beep=function(f,d,v=1){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type=W[S.set.snd]||'square';o.frequency.value=f;g.gain.value=S.set.vol/100*.25*v;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}};
+  const _rs=renderSet;
+  renderSet=function(){_rs();const t=$('#aTest');
+    if(t&&!$('#sndRow'))t.parentElement.insertAdjacentHTML('beforebegin',`<div class="setg"><label>Suara alarm</label></div><div class="row" id="sndRow">${[['klasik','🔔 Klasik'],['lembut','🎵 Lembut'],['digital','📟 Digital'],['bel','🛎️ Bel']].map(([k,l])=>`<button class="chip ${(S.set.snd||'klasik')===k?'on':''}" data-snd="${k}">${l}</button>`).join('')}</div>`)};
+  $('#setBox').addEventListener('click',e=>{const k=e.target.dataset.snd;if(!k)return;S.set.snd=k;save();renderSet();beep(660,.25);setTimeout(()=>beep(880,.25),300)});
+});
+
+/* 9. LOGIN: validasi, konfirmasi sandi saat daftar, indikator kekuatan sandi */
+T('login',()=>{
+  const lp=$('#lp');
+  lp.insertAdjacentHTML('afterend','<input id="lp2" type="password" placeholder="Ulangi kata sandi (untuk daftar)" style="flex:1 1 100%;display:none"/><div id="pwS" style="flex:1 1 100%;font-size:12px;min-height:16px"></div>');
+  lp.addEventListener('input',()=>{const v=lp.value;let s=0;
+    if(v.length>=6)s++;if(v.length>=10)s++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;
+    const i=v?Math.max(1,s):0,L=['','Sangat lemah','Lemah','Cukup','Kuat','Sangat kuat'][i],C=['','var(--danger)','var(--danger)','#b9852d','var(--l1)','var(--l1)'][i];
+    $('#pwS').innerHTML=v?`Kekuatan sandi: <b style="color:${C}">${L}</b>`:''});
+  $('#bre').parentElement.addEventListener('click',e=>{
+    if(!e.target.closest('#bre'))return;
+    const u=$('#lu').value.trim(),er=m=>{$('#lerr').textContent=m},stop=()=>{e.stopPropagation();e.preventDefault()};
+    if(!/^[A-Za-z0-9_.-]{3,20}$/.test(u)){er('Nama pengguna 3-20 karakter: huruf, angka, titik, garis bawah, atau strip.');return stop()}
+    if(lp.value.length<6){er('Kata sandi untuk akun baru minimal 6 karakter.');return stop()}
+    if($('#lp2').style.display==='none'){$('#lp2').style.display='';er('Ulangi kata sandi, lalu tekan Daftar lagi.');return stop()}
+    if($('#lp2').value!==lp.value){er('Konfirmasi kata sandi tidak sama.');return stop()}
+    $('#lp2').value='';$('#lp2').style.display='none'},true);
+});
 })();
 </script>
 </body>
